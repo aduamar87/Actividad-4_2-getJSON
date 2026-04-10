@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios Random</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e5feff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        #contenedor {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgb(185, 185, 185);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            width: 20rem;
+            text-align: center;
+            box-shadow: 0 0.3rem 1rem rgba(132, 0, 255, 0.15);
+        }
+
+        img {
+            width: 7rem;
+            border-radius: 50%;
+        }
+
+        p {
+            margin: 0.4rem 0;
+            font-size: 0.95rem;
+        }
+
+        button {
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            background: #333;
+            color: white;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Generar usuarios</h1>
+
+    <button id="btn">Generar 3 usuarios</button>
+
+    <div id="contenedor"></div>
+
+    <script>
+        $("#btn").click(function() {
+
+            $("#contenedor").html("");
+
+            $.get("https://randomuser.me/api/?results=3", function(data) {
+
+                data.results.forEach(function(item) {
+
+                    let nombre = item.name.first + " " + item.name.last;
+                    let username = item.login.username;
+                    let email = item.email;
+                    let telefono = item.phone;
+                    let edad = item.dob.age;
+                    let ubicacion = item.location.city + ", " + item.location.country;
+                    let foto = item.picture.large;
+
+                    let card = `
+                        <div class="card">
+                            <img src="${foto}">
+                            <h3>${nombre}</h3>
+                            <p><b>User:</b> ${username}</p>
+                            <p><b>Email:</b> ${email}</p>
+                            <p><b>Tel:</b> ${telefono}</p>
+                            <p><b>Edad:</b> ${edad}</p>
+                            <p><b>Ubicación:</b> ${ubicacion}</p>
+                        </div>
+                    `;
+
+                    $("#contenedor").append(card);
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
